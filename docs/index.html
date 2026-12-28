@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rust-build123D — API Lookup &amp; Docs</title>
+  <meta name="description" content="Experimental Rust port of build123d backed by OpenCASCADE 8.0.2. Instant method lookup, Python-to-Rust cheatsheet, and community showcase." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="warning-banner" role="alert">
+    <div class="container banner-inner">
+      <div class="banner-text">
+        <strong>Experimental &amp; Unmaintained:</strong>
+        Active maintenance is <strong>not planned</strong> for <code>Rust-build123D</code>.
+        Expect rough edges and parity gaps. You are warmly encouraged to
+        <a href="https://github.com/NotHM/Rust-build123D/fork" target="_blank" rel="noopener">fork this repo</a>,
+        <a href="https://github.com/NotHM/Rust-build123D/issues" target="_blank" rel="noopener">report issues</a>,
+        submit PRs, or post feature requests.
+      </div>
+      <div class="banner-links">
+        <a class="btn btn-sm btn-warning" href="https://github.com/NotHM/Rust-build123D/fork" target="_blank" rel="noopener">Fork</a>
+        <a class="btn btn-sm btn-outline" href="https://github.com/NotHM/Rust-build123D/issues" target="_blank" rel="noopener">Issues</a>
+        <a class="btn btn-sm btn-outline" href="https://github.com/NotHM/Rust-build123D/blob/main/KNOWN_ISSUES.md" target="_blank" rel="noopener">Known Issues</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a href="#lookup" class="brand-title">Rust-build123D</a>
+        <span class="badge badge-exp">experimental</span>
+      </div>
+      <nav class="header-actions" aria-label="Primary external links">
+        <a class="btn btn-sm btn-primary" href="./api/build123d/index.html">Rustdoc API</a>
+        <a class="btn btn-sm btn-outline" href="https://github.com/NotHM/Rust-build123D" target="_blank" rel="noopener">GitHub</a>
+        <button id="theme-toggle" class="btn btn-sm btn-icon" type="button" aria-label="Toggle color theme" title="Toggle dark/light theme">Theme</button>
+      </nav>
+    </div>
+
+    <div class="container tabs-bar">
+      <div class="tabs" role="tablist" aria-label="Documentation sections">
+        <button class="tab active" role="tab" aria-selected="true" data-tab="lookup" id="tab-lookup">Method Lookup</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="quickstart" id="tab-quickstart">Quick Start &amp; Cheatsheet</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="showcase" id="tab-showcase">Demo Projects</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- TAB 1: Method Lookup -->
+    <section id="panel-lookup" class="tab-panel active" role="tabpanel" aria-labelledby="tab-lookup">
+      <div class="hero-compact">
+        <h1>Search every public Rust method, type, and function</h1>
+        <p class="muted">
+          Instant client-side index generated directly from Rustdoc for <code>build123d</code> and its workspace crates.
+          Press <kbd>/</kbd> to focus search, <kbd>Esc</kbd> to clear.
+        </p>
+      </div>
+
+      <div class="search-controls">
+        <div class="search-row">
+          <input
+            id="api-search"
+            type="search"
+            placeholder="Search methods, structs, enums, traits, signatures… (e.g. fillet, BuildPart, Solid::make_box)"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Search API items"
+          />
+          <button id="clear-filters" class="btn btn-outline" type="button">Reset</button>
+        </div>
+
+        <div class="filter-row">
+          <label class="filter-group">
+            <span>Crate</span>
+            <select id="crate-filter" aria-label="Filter by crate">
+              <option value="all">All crates</option>
+              <option value="build123d">build123d</option>
+              <option value="b123d_builder">b123d_builder</option>
+              <option value="b123d_topology">b123d_topology</option>
+              <option value="b123d_core">b123d_core</option>
+              <option value="b123d_io">b123d_io</option>
+              <option value="b123d_text">b123d_text</option>
+              <option value="b123d_viz">b123d_viz</option>
+              <option value="b123d_occt_sys">b123d_occt_sys</option>
+            </select>
+          </label>
+
+          <label class="filter-group">
+            <span>Kind</span>
+            <select id="kind-filter" aria-label="Filter by item kind">
+              <option value="all">All kinds</option>
+              <option value="method">method</option>
+              <option value="fn">fn</option>
+              <option value="struct">struct</option>
+              <option value="enum">enum</option>
+              <option value="trait">trait</option>
+              <option value="type">type</option>
+              <option value="const">const</option>
+              <option value="mod">mod</option>
+            </select>
+          </label>
+
+          <div id="parent-filter-wrap" class="parent-filter hidden">
+            <span class="muted">Type:</span>
+            <button id="parent-filter-pill" class="pill pill-active" type="button" title="Click to clear type filter"></button>
+          </div>
+
+          <div class="stats" id="search-stats">Loading API index…</div>
+        </div>
+      </div>
+
+      <div id="lookup-error" class="error-box hidden" role="alert"></div>
+      <div id="results-list" class="results-list" aria-live="polite"></div>
+
+      <div class="load-more-wrap">
+        <button id="load-more" class="btn btn-outline hidden" type="button">Load more</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: Quick Start & Cheatsheet -->
+    <section id="panel-quickstart" class="tab-panel" role="tabpanel" aria-labelledby="tab-quickstart">
+      <div class="hero-compact">
+        <h1>Quick Start &amp; Python → Rust Cheatsheet</h1>
+        <p class="muted">
+          Requires system <strong>OpenCASCADE Technology (OCCT) 8.0.2</strong> headers and libraries.
+          On macOS: <code>brew install opencascade</code>. On Linux: install OCCT 8.0.2 and set <code>OCCT_PREFIX</code>.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>Add to <code>Cargo.toml</code></h2>
+        <pre><code>[dependencies]
+build123d = { git = "https://github.com/NotHM/Rust-build123D", branch = "main" }</code></pre>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Direct / Algebra Style</h2>
+          <pre><code>use build123d::prelude::*;
+
+fn main() -&gt; Result&lt;()&gt; {
+    let base = Solid::make_box_centered(60.0, 40.0, 6.0)?;
+    let hole = Solid::make_cylinder(4.0, 20.0, 360.0)?
+        .as_shape()
+        .translated((0.0, -5.0, -10.0))?;
+    let drilled = base.as_shape().cut(&amp;hole)?;
+    let solid = drilled.solids().first_or_err()?.clone();
+    println!("Volume: {:.4} mm³", solid.as_shape().volume());
+    Ok(())
+}</code></pre>
+        </div>
+
+        <div class="card">
+          <h2>Scoped Builder Style</h2>
+          <pre><code>use build123d::prelude::*;
+
+fn main() -&gt; Result&lt;()&gt; {
+    let part = BuildPart::build(|p| {
+        p.add_object(&amp;BoxObj::new(60.0, 40.0, 6.0))?;
+        p.with_locations(vec![Location::from_position((0.0, -5.0, 3.0))], |p| {
+            p.add_object_with_mode(&amp;HoleObj::new(4.0, Some(10.0)), Mode::Subtract)
+        })?;
+        Ok(())
+    })?;
+    println!("Volume: {:.4} mm³", part.as_shape().volume());
+    Ok(())
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Python <code>build123d</code> → <code>Rust-build123D</code> Mapping</h2>
+        <p class="muted">Click any Rust symbol to jump straight into Method Lookup.</p>
+        <div class="table-wrap">
+          <table class="cheatsheet-table">
+            <thead>
+              <tr>
+                <th>Python <code>build123d</code></th>
+                <th>Rust <code>build123d</code></th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>with BuildPart() as p:</code></td>
+                <td><a href="#lookup" class="lookup-jump" data-q="BuildPart"><code>BuildPart::build(|p| { ... })</code></a></td>
+                <td>Closure-scoped builder returning <code>Result&lt;Part&gt;</code></td>
+              </tr>
+              <tr>
+                <td><code>with BuildSketch() as s:</code></td>
+                <td><a href="#lookup" class="lookup-jump" data-q="BuildSketch"><code>BuildSketch::build(|s| { ... })</code></a></td>
+                <td>2D planar sketch builder returning <code>Result&lt;Sketch&gt;</code></td>
+              </tr>
+              <tr>
+                <td><code>with BuildLine() as l:</code></td>
+                <td><a href="#lookup" class="lookup-jump" data-q="BuildLine"><code>BuildLine::build(|l| { ... })</code></a></td>
+                <td>1D curve/wireframe builder returning <code>Result&lt;Curve&gt;</code></td>
+              </tr>
+              <tr>
+                <td><code>with BuildSheet(...) as sh:</code></td>
+                <td><a href="#lookup" class="lookup-jump" data-q="BuildSheet"><code>BuildSheet::new(params)</code></a></td>
+                <td>Surface-native sheet metal with bend/unfold/refold</td>
+              </tr>
+              <tr>
+                <td><code>Box(w, d, h)</code></td>
+                <td><a href="#lookup" class="lookup-jump" data-q="BoxObj"><code>BoxObj::new(w, d, h)</code></a> / <a href="#lookup" class="lookup-jump" data-q="make_box"><code>Solid::make_box</code></a></td>
+                <td>Builder object or direct solid factory</td>
+              </tr>
+              <tr>
+                <td><code>Cylinder(r, h)</code> / <code>Hole(r)</code></td>
+                <td><a href="#lookup" class="lookup-jump" data-q="CylinderObj"><code>CylinderObj</code></a> / <a href="#lookup" class="lookup-jump" data-q="HoleObj"><code>HoleObj</code></a></td>
+                <td><code>HoleObj</code> defaults to <code>Mode::Subtract</code></td>
+              </tr>
+              <tr>
+                <td><code>with Locations(...):</code></td>
+                <td><a href="#lookup" class="lookup-jump" data-q="with_locations"><code>p.with_locations(locs, |p| ...)</code></a></td>
+                <td>Also supports <code>GridLocations</code>, <code>PolarLocations</code>, <code>HexLocations</code></td>
+              </tr>
+              <tr>
+                <td><code>extrude(amount=10)</code></td>
+                <td><a href="#lookup" class="lookup-jump" data-q="ExtrudeParams"><code>extrude(Some(p), None, &amp;ExtrudeParams::amount(10.0))</code></a></td>
+                <td>Typed options structs replace Python kwargs</td>
+              </tr>
+              <tr>
+                <td><code>fillet(edges, radius=3)</code></td>
+                <td><a href="#lookup" class="lookup-jump" data-q="fillet"><code>fillet(p, &amp;edges, 3.0)</code></a> / <code>solid.fillet(3.0, &amp;edges)</code></td>
+                <td>Works in builder and direct styles</td>
+              </tr>
+              <tr>
+                <td><code>edges().filter_by(Axis.Z)</code></td>
+                <td><a href="#lookup" class="lookup-jump" data-q="filter_by_axis"><code>edges().filter_by_axis(Axis::Z, 1.0)</code></a></td>
+                <td>Explicit typed filter methods on <code>ShapeList</code></td>
+              </tr>
+              <tr>
+                <td><code>export_step(shape, path)</code></td>
+                <td><a href="#lookup" class="lookup-jump" data-q="export_step"><code>build123d::io::export_step</code></a></td>
+                <td>Also IGES, BREP, STL, glTF/GLB, 3MF, DXF, SVG</td>
+              </tr>
+              <tr>
+                <td><code>to_vtk_poly_data(shape)</code></td>
+                <td><a href="#lookup" class="lookup-jump" data-q="to_vtp_xml"><code>to_vtp_xml</code></a> / <a href="#lookup" class="lookup-jump" data-q="write_html_preview"><code>write_html_preview</code></a></td>
+                <td>Offline VTK XML and standalone HTML 3D previews</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Demo Projects Showcase -->
+    <section id="panel-showcase" class="tab-panel" role="tabpanel" aria-labelledby="tab-showcase">
+      <div class="showcase-header">
+        <div>
+          <h1>Demo Projects Showcase</h1>
+          <p class="muted">
+            Built-in examples and community repositories demonstrating <code>Rust-build123D</code>.
+            Loaded dynamically from <code>docs/projects.json</code>.
+          </p>
+        </div>
+        <div class="showcase-cta">
+          <a class="btn btn-primary" href="https://github.com/NotHM/Rust-build123D/issues/new?template=showcase_project.yml" target="_blank" rel="noopener">Submit Your Project</a>
+          <a class="btn btn-outline" href="https://github.com/NotHM/Rust-build123D/blob/main/CONTRIBUTING.md#adding-a-demo-project-to-the-showcase" target="_blank" rel="noopener">Edit projects.json</a>
+        </div>
+      </div>
+
+      <div id="showcase-tags" class="tag-bar" aria-label="Filter showcase projects by tag"></div>
+      <div id="showcase-error" class="error-box hidden" role="alert"></div>
+      <div id="showcase-grid" class="showcase-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>
+        <strong>Rust-build123D</strong> · Experimental, unmaintained port of
+        <a href="https://github.com/gumyr/build123d" target="_blank" rel="noopener">build123d</a> ·
+        Licensed under <a href="https://github.com/NotHM/Rust-build123D/blob/main/LICENSE" target="_blank" rel="noopener">Apache-2.0</a>
+      </span>
+      <span>
+        <a href="./api/build123d/index.html">Rustdoc</a> ·
+        <a href="https://github.com/NotHM/Rust-build123D/blob/main/NOTICE" target="_blank" rel="noopener">NOTICE</a> ·
+        <a href="https://github.com/NotHM/Rust-build123D/blob/main/KNOWN_ISSUES.md" target="_blank" rel="noopener">Known Issues</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

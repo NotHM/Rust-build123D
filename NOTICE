@@ -1,0 +1,43 @@
+Rust-build123D
+Experimental Rust port of build123d backed by OpenCASCADE Technology (OCCT).
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at:
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+-------------------------------------------------------------------------------
+
+Ported from build123d
+Copyright 2022-2026 Roger Maitland and the build123d contributors
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at:
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+-------------------------------------------------------------------------------
+
+build123d was originally derived from portions of the CadQuery codebase
+(https://github.com/CadQuery/cadquery) but has since been extensively
+refactored and restructured into an independent system.
+CadQuery is licensed under the Apache License, Version 2.0.
+
+-------------------------------------------------------------------------------
+
+This software makes use of or is based on facilities provided by the Open
+CASCADE Technology software (https://dev.opencascade.org), Copyright (c)
+OPEN CASCADE SAS and contributors, which it links against as a system library.
+Open CASCADE Technology is licensed under the GNU Lesser General Public License
+version 2.1 with the Open CASCADE Exception version 1.0.
+
+Rust-build123D does not vendor Open CASCADE Technology; it links against a
+user-installed system OCCT library, which carries its own license notices.
+
+-------------------------------------------------------------------------------
+
+The bundled single-stroke font `ReliefSingleLineClean-Regular.otf` located at
+`crates/b123d-text/assets/fonts/` is licensed under the SIL Open Font License
+version 1.1 (see `crates/b123d-text/assets/fonts/OFL.txt`).

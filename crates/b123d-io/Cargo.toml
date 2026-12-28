@@ -1,0 +1,27 @@
+[package]
+name = "b123d-io"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation.workspace = true
+readme.workspace = true
+description = "STEP/IGES/BREP/STL/glTF/3MF/DXF/SVG I/O, persistence, and brep_from_stl for build123d-rs"
+
+[dependencies]
+b123d-occt-sys.workspace = true
+b123d-core.workspace = true
+b123d-topology.workspace = true
+b123d-builder.workspace = true
+nalgebra.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+kiddo.workspace = true
+zip.workspace = true
+quick-xml.workspace = true
+roxmltree.workspace = true
+kurbo.workspace = true
+dxf.workspace = true
+svg.workspace = true
+gltf-json.workspace = true

@@ -1,0 +1,16 @@
+[package]
+name = "b123d-builder"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation.workspace = true
+readme.workspace = true
+description = "Scoped builders, objects, operations, sheet metal, joints, and drafting for build123d-rs"
+
+[dependencies]
+b123d-core.workspace = true
+b123d-text.workspace = true
+b123d-topology.workspace = true
+nalgebra.workspace = true

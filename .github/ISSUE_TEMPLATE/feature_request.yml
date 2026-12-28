@@ -1,0 +1,27 @@
+name: Feature Request
+description: Suggest an API, parity improvement, or design idea for community forks
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Note that **Rust-build123D is experimental and not actively maintained**, but feature requests are welcome to help guide PRs and community forks.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Feature Summary
+      description: What API, operation, or workflow would you like to see?
+    validations:
+      required: true
+  - type: textarea
+    id: python_ref
+    attributes:
+      label: Related build123d API (optional)
+      description: Mention any corresponding Python build123d method or class name.
+  - type: textarea
+    id: use_case
+    attributes:
+      label: Use Case
+      description: How would this help your CAD project?
+    validations:
+      required: true

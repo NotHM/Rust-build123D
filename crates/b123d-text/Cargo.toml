@@ -1,0 +1,17 @@
+[package]
+name = "b123d-text"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation.workspace = true
+readme.workspace = true
+description = "Font shaping and glyph outline conversion to OCCT wires for build123d-rs"
+
+[dependencies]
+b123d-occt-sys.workspace = true
+b123d-core.workspace = true
+owned_ttf_parser.workspace = true
+rustybuzz.workspace = true
+fontdb.workspace = true

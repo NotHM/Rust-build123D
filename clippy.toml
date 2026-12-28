@@ -1,0 +1,2 @@
+# CAD constructors and geometric operations routinely accept many parameters.
+too-many-arguments-threshold = 10

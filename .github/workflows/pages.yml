@@ -1,0 +1,262 @@
+name: Deploy Documentation & GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Build Rustdoc (no native OCCT required)
+        env:
+          B123D_OCCT_SKIP_CPP_BUILD: "1"
+          RUSTDOCFLAGS: "-D warnings"
+        run: cargo doc --workspace --no-deps --exclude build123d-parity-harness
+
+      - name: Assemble _site and generate verified api-index.json
+        run: |
+          rm -rf _site
+          mkdir -p _site/api
+          cp -r docs/* _site/
+          cp -r target/doc/* _site/api/
+          cat > _site/api/index.html <<'HTML'
+          <!DOCTYPE html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8" />
+            <meta http-equiv="refresh" content="0; url=build123d/index.html" />
+            <title>Rust-build123D API Docs</title>
+          </head>
+          <body>
+            <p>Redirecting to <a href="build123d/index.html">build123d API documentation</a>…</p>
+          </body>
+          </html>
+          HTML
+          touch _site/.nojekyll
+
+          python3 - <<'PY'
+          import html as htmllib
+          import json
+          import pathlib
+          import re
+
+          API_ROOT = pathlib.Path("_site/api")
+          CANONICAL_CRATES = [
+              "b123d_builder",
+              "b123d_topology",
+              "b123d_core",
+              "b123d_io",
+              "b123d_text",
+              "b123d_viz",
+              "b123d_occt_sys",
+          ]
+          ALL_CRATES = ["build123d"] + CANONICAL_CRATES
+
+          KIND_MAP = {
+              "struct": "struct",
+              "enum": "enum",
+              "trait": "trait",
+              "fn": "fn",
+              "type": "type",
+              "constant": "const",
+              "static": "const",
+              "macro": "macro",
+          }
+
+          TAG_RE = re.compile(r"<[^>]+>")
+          WS_RE = re.compile(r"\s+")
+          ALL_LINK_RE = re.compile(r'<li><a href="([^"]+)">([^<]+)</a></li>')
+          TOP_DOC_RE = re.compile(
+              r'<details class="toggle top-doc"[^>]*>.*?<div class="docblock">(.*?)</div>',
+              re.S,
+          )
+          CUT_RE = re.compile(
+              r'id="(?:blanket-implementations|synthetic-implementations|auto-trait-implementations)"'
+          )
+          METHOD_BLOCK_RE = re.compile(
+              r'<(?:section|div)[^>]*id="(method|tymethod|associatedconstant|associatedtype)\.([^"]+)"[^>]*>.*?'
+              r'<h4 class="code-header">(.*?)</h4>'
+              r'(?:\s*</(?:div|section)>\s*</summary>\s*<div class="docblock">(.*?)</div>)?',
+              re.S,
+          )
+          MOD_LINK_RE = re.compile(
+              r'<a class="mod" href="([^"]+/index\.html)"[^>]*>([^<]+)</a>'
+          )
+          SKIP_DERIVE_METHODS = {
+              "fmt", "clone", "clone_from", "eq", "ne", "partial_cmp", "cmp",
+              "hash", "default", "assert_receiver_is_total_eq", "clone_into",
+              "max", "min", "clamp",
+          }
+
+          def clean_text(raw: str, limit: int = 0) -> str:
+              txt = htmllib.unescape(TAG_RE.sub("", raw))
+              txt = WS_RE.sub(" ", txt).strip()
+              if limit and len(txt) > limit:
+                  txt = txt[: limit - 1].rstrip() + "…"
+              return txt
+
+          def first_sentence(raw: str, limit: int = 180) -> str:
+              # Take first paragraph only when available
+              p_match = re.search(r"<p>(.*?)</p>", raw, re.S)
+              snippet = p_match.group(1) if p_match else raw
+              return clean_text(snippet, limit)
+
+          items = []
+          seen = set()
+
+          def add_item(item: dict) -> None:
+              key = (item["crate"], item["parent"], item["kind"], item["name"], item["url"])
+              if key in seen:
+                  return
+              seen.add(key)
+              items.append(item)
+
+          for crate in ALL_CRATES:
+              crate_dir = API_ROOT / crate
+              all_html = crate_dir / "all.html"
+              if not all_html.is_file():
+                  continue
+              text = all_html.read_text(encoding="utf-8", errors="replace")
+
+              # Index top-level & nested items from all.html
+              for rel_href, label in ALL_LINK_RE.findall(text):
+                  if rel_href.startswith("http") or rel_href.startswith("/"):
+                      continue
+                  rel_path = rel_href.split("#", 1)[0]
+                  full_path = crate_dir / rel_path
+                  if not full_path.is_file():
+                      continue
+
+                  fname = full_path.name
+                  prefix = fname.split(".", 1)[0]
+                  kind = KIND_MAP.get(prefix)
+                  if not kind:
+                      continue
+
+                  # Skip duplicate re-exports inside build123d that only mirror canonical crates
+                  # (keep top-level crate::* items and prelude items)
+                  parts = label.split("::")
+                  name = parts[-1]
+                  module = "::".join(parts[:-1])
+                  if crate == "build123d" and len(parts) > 2:
+                      continue
+
+                  page_html = full_path.read_text(encoding="utf-8", errors="replace")
+                  doc_m = TOP_DOC_RE.search(page_html)
+                  doc = first_sentence(doc_m.group(1)) if doc_m else ""
+                  url = f"{crate}/{rel_path}"
+
+                  add_item({
+                      "name": name,
+                      "kind": kind,
+                      "crate": crate,
+                      "module": module,
+                      "parent": "",
+                      "sig": "",
+                      "doc": doc,
+                      "url": url,
+                  })
+
+                  # For canonical crates, parse inherent & trait methods on types/traits
+                  # BEFORE blanket/synthetic/auto-trait implementation sections.
+                  if crate in CANONICAL_CRATES and prefix in ("struct", "enum", "trait"):
+                      cut = CUT_RE.search(page_html)
+                      body = page_html[: cut.start()] if cut else page_html
+                      for m_kind, m_name, m_sig, m_doc in METHOD_BLOCK_RE.findall(body):
+                          # Clean rustdoc duplicate/anchor suffixes like "foo.1"
+                          base_name = m_name.split(".", 1)[0]
+                          if prefix in ("struct", "enum") and base_name in SKIP_DERIVE_METHODS:
+                              continue
+                          mapped_kind = (
+                              "const" if m_kind == "associatedconstant"
+                              else "type" if m_kind == "associatedtype"
+                              else "method"
+                          )
+                          sig_txt = clean_text(m_sig, 220)
+                          doc_txt = first_sentence(m_doc, 180) if m_doc else ""
+                          add_item({
+                              "name": base_name,
+                              "kind": mapped_kind,
+                              "crate": crate,
+                              "module": module,
+                              "parent": name,
+                              "sig": sig_txt,
+                              "doc": doc_txt,
+                              "url": f"{url}#{m_kind}.{m_name}",
+                          })
+
+              # Also index modules listed on crate index.html
+              idx_html = crate_dir / "index.html"
+              if idx_html.is_file():
+                  idx_text = idx_html.read_text(encoding="utf-8", errors="replace")
+                  for rel_href, mod_name in MOD_LINK_RE.findall(idx_text):
+                      if rel_href.startswith("http") or rel_href.startswith("../"):
+                          continue
+                      rel_path = rel_href.split("#", 1)[0]
+                      if not (crate_dir / rel_path).is_file():
+                          continue
+                      add_item({
+                          "name": mod_name,
+                          "kind": "mod",
+                          "crate": crate,
+                          "module": "",
+                          "parent": "",
+                          "sig": f"pub mod {mod_name}",
+                          "doc": "",
+                          "url": f"{crate}/{rel_path}",
+                      })
+
+          # Verify every single url points to an existing HTML file under _site/api/
+          broken = []
+          for it in items:
+              file_part = it["url"].split("#", 1)[0]
+              if not (API_ROOT / file_part).is_file():
+                  broken.append(it["url"])
+
+          assert not broken, f"Found {len(broken)} broken doc links: {broken[:10]}"
+          assert len(items) >= 3000, f"Expected >= 3000 indexed items, got {len(items)}"
+
+          out = pathlib.Path("_site/api-index.json")
+          out.write_text(json.dumps(items, separators=(",", ":")), encoding="utf-8")
+
+          counts = {}
+          for it in items:
+              counts[it["kind"]] = counts.get(it["kind"], 0) + 1
+          size_kb = out.stat().st_size / 1024
+          print(f"Indexed {len(items)} items ({size_kb:.1f} KiB) with 0 broken links.")
+          print("Counts by kind:", counts)
+          PY
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

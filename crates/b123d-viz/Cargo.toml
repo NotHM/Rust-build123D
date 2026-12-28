@@ -1,0 +1,15 @@
+[package]
+name = "b123d-viz"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation.workspace = true
+readme.workspace = true
+description = "VTK XML PolyData (.vtp) and interactive 3D display hooks for build123d-rs"
+
+[dependencies]
+b123d-occt-sys.workspace = true
+b123d-core.workspace = true
+b123d-topology.workspace = true

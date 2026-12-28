@@ -1,0 +1,450 @@
+[
+  {
+    "name": "box_hole_fillet",
+    "category": "solid_boolean_fillet",
+    "volume": 24875.23007988692,
+    "area": 9987.08848441483,
+    "bbox": {
+      "min": [-30.0, -20.0, -3.0],
+      "max": [30.0, 20.0, 33.0]
+    },
+    "center_of_mass": [0.0, 7.459467942473799, 7.815003084388491],
+    "euler": {
+      "vertices": 18,
+      "edges": 27,
+      "wires": 13,
+      "faces": 11,
+      "shells": 1,
+      "solids": 1
+    },
+    "tolerance": {
+      "scalar": 1e-4,
+      "coord": 1e-4,
+      "check_volume": true,
+      "check_area": true,
+      "check_bbox": true,
+      "check_center": true,
+      "check_euler": true
+    }
+  },
+  {
+    "name": "loft_frustum",
+    "category": "loft",
+    "volume": 7000.0,
+    "area": 2324.828759089466,
+    "bbox": {
+      "min": [-10.0, -10.0, 0.0],
+      "max": [10.0, 10.0, 30.0]
+    },
+    "center_of_mass": [0.0, 0.0, 11.785714285714286],
+    "euler": {
+      "vertices": 8,
+      "edges": 12,
+      "wires": 6,
+      "faces": 6,
+      "shells": 1,
+      "solids": 1
+    },
+    "tolerance": {
+      "scalar": 1e-5,
+      "coord": 1e-5,
+      "check_volume": true,
+      "check_area": true,
+      "check_bbox": true,
+      "check_center": true,
+      "check_euler": true
+    }
+  },
+  {
+    "name": "revolve_ring",
+    "category": "revolve",
+    "volume": 3015.928947446201,
+    "area": 2111.150263212341,
+    "bbox": {
+      "min": [-14.0, -14.0, 0.0],
+      "max": [14.0, 14.0, 10.0]
+    },
+    "center_of_mass": [0.0, 0.0, 5.0],
+    "euler": {
+      "vertices": 4,
+      "edges": 6,
+      "wires": 6,
+      "faces": 4,
+      "shells": 1,
+      "solids": 1
+    },
+    "tolerance": {
+      "scalar": 1e-5,
+      "coord": 1e-5,
+      "check_volume": true,
+      "check_area": true,
+      "check_bbox": true,
+      "check_center": true,
+      "check_euler": true
+    }
+  },
+  {
+    "name": "sweep_elbow",
+    "category": "sweep",
+    "volume": 3084.2513753404245,
+    "area": 1390.780169676805,
+    "bbox": {
+      "min": [-5.0, -5.0, 0.0],
+      "max": [25.0, 5.0, 30.0]
+    },
+    "center_of_mass": [9.08450569081047, 0.0, 15.91549430918953],
+    "euler": {
+      "vertices": 2,
+      "edges": 3,
+      "wires": 3,
+      "faces": 3,
+      "shells": 1,
+      "solids": 1
+    },
+    "tolerance": {
+      "scalar": 1e-4,
+      "coord": 1e-4,
+      "check_volume": true,
+      "check_area": true,
+      "check_bbox": true,
+      "check_center": false,
+      "check_euler": true
+    }
+  },
+  {
+    "name": "sheet_l_bend_unfold_refold",
+    "category": "sheet_metal",
+    "volume": 0.0,
+    "area": 3388.4955592153876,
+    "bbox": {
+      "min": [-30.0, -20.0, 0.0],
+      "max": [33.0, 20.0, 23.0]
+    },
+    "center_of_mass": [0.0, 0.0, 0.0],
+    "euler": {
+      "vertices": 8,
+      "edges": 10,
+      "wires": 3,
+      "faces": 3,
+      "shells": 1,
+      "solids": 0
+    },
+    "tolerance": {
+      "scalar": 1e-3,
+      "coord": 1e-3,
+      "check_volume": false,
+      "check_area": true,
+      "check_bbox": true,
+      "check_center": false,
+      "check_euler": true
+    }
+  },
+  {
+    "name": "sheet_u_bend_unfold_refold",
+    "category": "sheet_metal",
+    "volume": 0.0,
+    "area": 4891.327412287183,
+    "bbox": {
+      "min": [-42.0, -20.0, 0.0],
+      "max": [42.0, 20.0, 20.0]
+    },
+    "center_of_mass": [0.0, 0.0, 0.0],
+    "euler": {
+      "vertices": 12,
+      "edges": 16,
+      "wires": 5,
+      "faces": 5,
+      "shells": 1,
+      "solids": 0
+    },
+    "tolerance": {
+      "scalar": 1e-3,
+      "coord": 1e-3,
+      "check_volume": false,
+      "check_area": true,
+      "check_bbox": true,
+      "check_center": false,
+      "check_euler": true
+    }
+  },
+  {
+    "name": "sheet_z_bend_unfold_refold",
+    "category": "sheet_metal",
+    "volume": 0.0,
+    "area": 4176.991118430775,
+    "bbox": {
+      "min": [-30.0, -20.0, 0.0],
+      "max": [51.0, 20.0, 26.0]
+    },
+    "center_of_mass": [0.0, 0.0, 0.0],
+    "euler": {
+      "vertices": 12,
+      "edges": 16,
+      "wires": 5,
+      "faces": 5,
+      "shells": 1,
+      "solids": 0
+    },
+    "tolerance": {
+      "scalar": 1e-2,
+      "coord": 1e-2,
+      "check_volume": false,
+      "check_area": true,
+      "check_bbox": true,
+      "check_center": false,
+      "check_euler": true
+    }
+  },
+  {
+    "name": "step_roundtrip",
+    "category": "io_roundtrip",
+    "volume": 2717.2566611769185,
+    "area": 1431.9468854594822,
+    "bbox": {
+      "min": [-10.0, -7.5, -5.0],
+      "max": [10.0, 7.5, 5.0]
+    },
+    "center_of_mass": [0.0, 0.0, 0.0],
+    "euler": {
+      "vertices": 10,
+      "edges": 15,
+      "wires": 9,
+      "faces": 7,
+      "shells": 1,
+      "solids": 1
+    },
+    "tolerance": {
+      "scalar": 1e-5,
+      "coord": 1e-5,
+      "check_volume": true,
+      "check_area": true,
+      "check_bbox": true,
+      "check_center": true,
+      "check_euler": true
+    }
+  },
+  {
+    "name": "brep_roundtrip",
+    "category": "io_roundtrip",
+    "volume": 2965.6637061435917,
+    "area": 1258.79644737231,
+    "bbox": {
+      "min": [-10.0, -7.5, -5.0],
+      "max": [10.0, 7.5, 5.0]
+    },
+    "center_of_mass": [0.0, 0.0, 0.0],
+    "euler": {
+      "vertices": 16,
+      "edges": 24,
+      "wires": 10,
+      "faces": 10,
+      "shells": 1,
+      "solids": 1
+    },
+    "tolerance": {
+      "scalar": 1e-5,
+      "coord": 1e-5,
+      "check_volume": true,
+      "check_area": true,
+      "check_bbox": true,
+      "check_center": true,
+      "check_euler": true
+    }
+  },
+  {
+    "name": "threemf_roundtrip",
+    "category": "io_roundtrip",
+    "volume": 3000.0,
+    "area": 1300.0,
+    "bbox": {
+      "min": [-10.0, -7.5, -5.0],
+      "max": [10.0, 7.5, 5.0]
+    },
+    "center_of_mass": [0.0, 0.0, 0.0],
+    "euler": {
+      "vertices": 8,
+      "edges": 18,
+      "wires": 12,
+      "faces": 12,
+      "shells": 1,
+      "solids": 1
+    },
+    "tolerance": {
+      "scalar": 1e-2,
+      "coord": 1e-3,
+      "check_volume": false,
+      "check_area": true,
+      "check_bbox": true,
+      "check_center": true,
+      "check_euler": false
+    }
+  },
+  {
+    "name": "dxf_roundtrip",
+    "category": "io_roundtrip",
+    "volume": 0.0,
+    "area": 0.0,
+    "bbox": {
+      "min": [-20.0, -12.5, 0.0],
+      "max": [20.0, 12.5, 0.0]
+    },
+    "center_of_mass": [0.0, 0.0, 0.0],
+    "euler": {
+      "vertices": 4,
+      "edges": 4,
+      "wires": 1,
+      "faces": 0,
+      "shells": 0,
+      "solids": 0
+    },
+    "tolerance": {
+      "scalar": 1e-4,
+      "coord": 1e-4,
+      "check_volume": false,
+      "check_area": false,
+      "check_bbox": true,
+      "check_center": false,
+      "check_euler": false
+    }
+  },
+  {
+    "name": "svg_roundtrip",
+    "category": "io_roundtrip",
+    "volume": 0.0,
+    "area": 0.0,
+    "bbox": {
+      "min": [0.045, 0.045, 0.0],
+      "max": [40.045, 25.045, 0.0]
+    },
+    "center_of_mass": [0.0, 0.0, 0.0],
+    "euler": {
+      "vertices": 4,
+      "edges": 4,
+      "wires": 1,
+      "faces": 0,
+      "shells": 0,
+      "solids": 0
+    },
+    "tolerance": {
+      "scalar": 1e-2,
+      "coord": 1e-2,
+      "check_volume": false,
+      "check_area": false,
+      "check_bbox": true,
+      "check_center": false,
+      "check_euler": false
+    }
+  },
+  {
+    "name": "gordon_patch",
+    "category": "surface",
+    "volume": 0.0,
+    "area": 100.0,
+    "bbox": {
+      "min": [0.0, 0.0, 0.0],
+      "max": [10.0, 10.0, 0.0]
+    },
+    "center_of_mass": [5.0, 5.0, 0.0],
+    "euler": {
+      "vertices": 4,
+      "edges": 4,
+      "wires": 1,
+      "faces": 1,
+      "shells": 0,
+      "solids": 0
+    },
+    "tolerance": {
+      "scalar": 1e-3,
+      "coord": 1e-3,
+      "check_volume": false,
+      "check_area": true,
+      "check_bbox": true,
+      "check_center": true,
+      "check_euler": true
+    }
+  },
+  {
+    "name": "wire_fillet",
+    "category": "wire_2d",
+    "volume": 0.0,
+    "area": 196.56637061435917,
+    "bbox": {
+      "min": [-10.0, -5.0, 0.0],
+      "max": [10.0, 5.0, 0.0]
+    },
+    "center_of_mass": [0.0, 0.0, 0.0],
+    "euler": {
+      "vertices": 8,
+      "edges": 8,
+      "wires": 1,
+      "faces": 1,
+      "shells": 0,
+      "solids": 0
+    },
+    "tolerance": {
+      "scalar": 1e-5,
+      "coord": 1e-5,
+      "check_volume": false,
+      "check_area": true,
+      "check_bbox": true,
+      "check_center": true,
+      "check_euler": true
+    }
+  },
+  {
+    "name": "text_face",
+    "category": "text_2d",
+    "volume": 0.0,
+    "area": 0.0,
+    "bbox": {
+      "min": [0.0, 0.0, 0.0],
+      "max": [0.0, 0.0, 0.0]
+    },
+    "center_of_mass": [0.0, 0.0, 0.0],
+    "euler": {
+      "vertices": 0,
+      "edges": 0,
+      "wires": 0,
+      "faces": 1,
+      "shells": 0,
+      "solids": 0
+    },
+    "tolerance": {
+      "scalar": 1e-3,
+      "coord": 1e-3,
+      "check_volume": false,
+      "check_area": false,
+      "check_bbox": false,
+      "check_center": false,
+      "check_euler": false
+    }
+  },
+  {
+    "name": "brep_from_stl",
+    "category": "mesh_to_brep",
+    "volume": 6000.0,
+    "area": 2200.0,
+    "bbox": {
+      "min": [-15.0, -10.0, -5.0],
+      "max": [15.0, 10.0, 5.0]
+    },
+    "center_of_mass": [0.0, 0.0, 0.0],
+    "euler": {
+      "vertices": 8,
+      "edges": 12,
+      "wires": 6,
+      "faces": 6,
+      "shells": 1,
+      "solids": 1
+    },
+    "tolerance": {
+      "scalar": 1e-2,
+      "coord": 1e-2,
+      "check_volume": true,
+      "check_area": true,
+      "check_bbox": true,
+      "check_center": true,
+      "check_euler": true
+    }
+  }
+]

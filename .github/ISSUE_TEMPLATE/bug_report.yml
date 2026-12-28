@@ -1,0 +1,35 @@
+name: Bug Report
+description: Report a bug, crash, or OCCT parity mismatch in Rust-build123D
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Note that **Rust-build123D is experimental and not actively maintained** — forks and PRs fixing bugs are always welcome.
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Clear summary of the bug or unexpected geometry/error.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal Reproduction (Rust)
+      render: rust
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment (OS, rustc, OCCT version)
+      placeholder: macOS arm64, rustc 1.x, OCCT 8.0.2
+    validations:
+      required: true
+  - type: textarea
+    id: actual_expected
+    attributes:
+      label: Actual vs Expected Output
+    validations:
+      required: false

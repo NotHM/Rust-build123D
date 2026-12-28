@@ -1,0 +1,15 @@
+[package]
+name = "build123d-parity-harness"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation.workspace = true
+readme.workspace = true
+description = "Golden differential parity harness comparing build123d-rs against live Python build123d or analytical golden invariants"
+
+[dependencies]
+build123d = { path = "../build123d" }
+serde.workspace = true
+serde_json.workspace = true

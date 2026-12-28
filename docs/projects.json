@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Filleted L-Bracket (Direct & Builder)",
+    "description": "Constructs the same filleted L-bracket in both direct/algebra style and scoped BuildPart style, checks both against the analytical volume (24,875.2301 mm³), and exports STEP and offline HTML previews.",
+    "url": "https://github.com/NotHM/Rust-build123D/blob/main/crates/build123d/examples/filleted_bracket.rs",
+    "author": "NotHM",
+    "tags": ["direct", "builder", "fillet", "step", "html"],
+    "status": "built-in"
+  },
+  {
+    "title": "Sheet-Metal L-Bracket & Unfold",
+    "description": "Creates a surface-native BuildSheet blank with a mounting hole, folds a 90° flange, thickens to a valid solid, and unfolds back to a flat pattern.",
+    "url": "https://github.com/NotHM/Rust-build123D/blob/main/crates/build123d/examples/sheet_metal_bracket.rs",
+    "author": "NotHM",
+    "tags": ["sheet-metal", "builder", "unfold", "flange"],
+    "status": "built-in"
+  }
+]

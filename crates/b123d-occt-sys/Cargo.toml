@@ -1,0 +1,16 @@
+[package]
+name = "b123d-occt-sys"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation.workspace = true
+readme.workspace = true
+description = "Type-safe cxx C++17 FFI bridge to OpenCASCADE Technology (OCCT) 8.0.2"
+
+[dependencies]
+cxx.workspace = true
+
+[build-dependencies]
+cxx-build.workspace = true

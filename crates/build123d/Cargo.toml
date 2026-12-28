@@ -1,0 +1,19 @@
+[package]
+name = "build123d"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation.workspace = true
+readme.workspace = true
+description = "Top-level facade crate and prelude for build123d-rs"
+
+[dependencies]
+b123d-occt-sys.workspace = true
+b123d-core.workspace = true
+b123d-text.workspace = true
+b123d-topology.workspace = true
+b123d-builder.workspace = true
+b123d-io.workspace = true
+b123d-viz.workspace = true

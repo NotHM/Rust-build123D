@@ -1,0 +1,55 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/b123d-occt-sys",
+    "crates/b123d-core",
+    "crates/b123d-text",
+    "crates/b123d-topology",
+    "crates/b123d-builder",
+    "crates/b123d-io",
+    "crates/b123d-viz",
+    "crates/build123d",
+    "crates/build123d-parity-harness",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+repository = "https://github.com/NotHM/Rust-build123D"
+homepage = "https://nothm.github.io/Rust-build123D/"
+documentation = "https://nothm.github.io/Rust-build123D/api/build123d/index.html"
+readme = "README.md"
+
+[workspace.dependencies]
+cxx = "1.0"
+cxx-build = "1.0"
+thiserror = "2.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+nalgebra = "0.33"
+csscolorparser = "0.7"
+owned_ttf_parser = "0.25"
+rustybuzz = "0.20"
+fontdb = "0.23"
+kiddo = "4"
+ode_solvers = "0.5"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+quick-xml = "0.37"
+roxmltree = "0.20"
+kurbo = "0.11"
+dxf = "0.6"
+svg = "0.18"
+gltf-json = { version = "1.4", features = ["KHR_materials_ior", "KHR_materials_specular", "KHR_texture_transform", "extensions", "names"] }
+
+b123d-occt-sys = { path = "crates/b123d-occt-sys" }
+b123d-core = { path = "crates/b123d-core" }
+b123d-text = { path = "crates/b123d-text" }
+b123d-topology = { path = "crates/b123d-topology" }
+b123d-builder = { path = "crates/b123d-builder" }
+b123d-io = { path = "crates/b123d-io" }
+b123d-viz = { path = "crates/b123d-viz" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
