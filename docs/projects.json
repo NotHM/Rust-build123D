@@ -14,5 +14,13 @@
     "author": "NotHM",
     "tags": ["sheet-metal", "builder", "unfold", "flange"],
     "status": "built-in"
+  },
+  {
+    "title": "Wheel, Tire, Tread & Brake Rotor Benchmark (OpenSCAD vs Rust)",
+    "description": "Apples-to-apples benchmark of a 220 mm OD performance wheel assembly (10 split Y-spokes, 36-hole cross-drilled rotor, 48 sidewall buttresses, 216 crowned split-sipe tread blocks) comparing OpenSCAD Manifold/CGAL against Rust-build123D (OCCT 8.0.2) with STEP/GLB/STL/HTML exports.",
+    "url": "https://github.com/NotHM/Rust-build123D/tree/main/benchmarks/wheel_assembly",
+    "author": "NotHM",
+    "tags": ["benchmark", "openscad", "wheel", "stl", "step", "glb"],
+    "status": "built-in"
   }
 ]

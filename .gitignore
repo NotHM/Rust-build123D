@@ -1,5 +1,7 @@
 /target/
 /_site/
+/benchmarks/**/target/
+/benchmarks/**/output/
 .DS_Store
 *.swp
 *.swo

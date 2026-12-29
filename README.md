@@ -133,7 +133,12 @@ cargo run -p build123d --example sheet_metal_bracket
 
 # Run analytical golden parity harness (16 scenes)
 cargo run -p build123d-parity-harness
+
+# Run OpenSCAD vs Rust high-detail wheel assembly benchmark (requires OpenSCAD)
+./benchmarks/wheel_assembly/run_benchmark.sh
 ```
+
+See [`benchmarks/wheel_assembly`](benchmarks/wheel_assembly/README.md) for the measured OpenSCAD (Manifold/CGAL) vs `Rust-build123D` (OCCT 8.0.2) comparison and feature breakdown.
 
 ## Workspace Crates
 
